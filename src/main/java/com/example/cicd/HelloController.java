@@ -8,6 +8,6 @@ public class HelloController {
 
     @GetMapping("/")
     public String index() {
-        return "Merhaba! GitHub -> Jenkins -> Docker CI/CD Akışı Basariyla Calisiyor!";
+        return "Merhaba Fatih, otomatik CI/CD projesi sahane calisiyor! Tebrikler!";
     }
 }
