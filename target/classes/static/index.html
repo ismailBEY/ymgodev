@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -52,7 +53,9 @@
             outline: none;
         }
 
-        input:focus { border-color: var(--primary); }
+        input:focus {
+            border-color: var(--primary);
+        }
 
         button {
             padding: 10px 20px;
@@ -86,10 +89,11 @@
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <h1>Yapılacaklar Listesi</h1>
-        
+
         <div class="input-group">
             <input type="text" id="taskInput" placeholder="Yeni görev ekle...">
             <button onclick="addTask()">Ekle</button>
@@ -141,4 +145,5 @@
         fetchTasks();
     </script>
 </body>
+
 </html>
