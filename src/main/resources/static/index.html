@@ -3,161 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CI/CD Pipeline Dashboard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>CI/CD To-Do App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #6366f1;
-            --secondary: #a855f7;
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text: #f8fafc;
+            --primary: #4f46e5;
+            --bg: #f8fafc;
+            --text: #1e293b;
         }
 
         body {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Inter', sans-serif;
             background-color: var(--bg);
             color: var(--text);
             margin: 0;
             display: flex;
             justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow: hidden;
+            padding-top: 5rem;
         }
 
         .container {
-            width: 90%;
-            max-width: 800px;
-            background: var(--card);
+            width: 100%;
+            max-width: 500px;
+            background: white;
             padding: 2rem;
-            border-radius: 24px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            position: relative;
-        }
-
-        .container::before {
-            content: '';
-            position: absolute;
-            top: -2px; left: -2px; right: -2px; bottom: -2px;
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
-            z-index: -1;
-            border-radius: 26px;
-            opacity: 0.3;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
         }
 
         h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(to right, #818cf8, #c084fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
         }
 
-        p.subtitle {
-            color: #94a3b8;
+        .input-group {
+            display: flex;
+            gap: 8px;
             margin-bottom: 2rem;
         }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
+        input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
         }
 
-        .card {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 1.5rem;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: transform 0.3s ease;
-        }
+        input:focus { border-color: var(--primary); }
 
-        .card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .card h3 {
-            margin: 0;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #6366f1;
-        }
-
-        .card p {
-            font-size: 1.2rem;
-            margin: 0.5rem 0 0;
-            font-weight: 600;
-        }
-
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 12px;
-            background: rgba(34, 197, 94, 0.1);
-            color: #4ade80;
-            border-radius: 99px;
-            font-size: 0.85rem;
+        button {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
             font-weight: 500;
         }
 
-        .dot {
-            width: 8px;
-            height: 8px;
-            background: #4ade80;
-            border-radius: 50%;
-            box-shadow: 0 0 10px #4ade80;
-            animation: pulse 2s infinite;
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
         }
 
-        @keyframes pulse {
-            0% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.5); opacity: 0.5; }
-            100% { transform: scale(1); opacity: 1; }
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #f1f5f9;
         }
 
-        .footer {
-            margin-top: 2rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        .delete-btn {
+            color: #ef4444;
+            background: none;
+            padding: 4px 8px;
             font-size: 0.8rem;
-            color: #64748b;
-            text-align: center;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="status-badge">
-            <div class="dot"></div>
-            Sistem Aktif
-        </div>
-        <h1>CI/CD Otomasyonu</h1>
-        <p class="subtitle">GitHub -> Jenkins -> Docker Akışı Başarıyla Yapılandırıldı.</p>
+        <h1>To-Do List (CI/CD Test)</h1>
         
-        <div class="grid">
-            <div class="card">
-                <h3>Pipeline Durumu</h3>
-                <p>Başarılı (Success)</p>
-            </div>
-            <div class="card">
-                <h3>Platform</h3>
-                <p>Docker Container</p>
-            </div>
-            <div class="card">
-                <h3>Otomasyon</h3>
-                <p>Aktif (Webhook)</p>
-            </div>
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Yeni görev ekle...">
+            <button onclick="addTask()">Ekle</button>
         </div>
 
-        <div class="footer">
-            Bu sayfa her Git Push işleminde Jenkins tarafından otomatik olarak güncellenir.
-        </div>
+        <ul id="taskList"></ul>
+        <div id="loading" style="display: none; color: #64748b; font-size: 0.8rem;">İşleniyor...</div>
     </div>
+
+    <script>
+        const API_URL = '/api/tasks';
+
+        async function fetchTasks() {
+            const res = await fetch(API_URL);
+            const tasks = await res.json();
+            const list = document.getElementById('taskList');
+            list.innerHTML = '';
+            tasks.forEach((task, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span>${task}</span>
+                    <button class="delete-btn" onclick="deleteTask(${index})">Sil</button>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        async function addTask() {
+            const input = document.getElementById('taskInput');
+            if (!input.value) return;
+
+            document.getElementById('loading').style.display = 'block';
+            await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(input.value)
+            });
+            input.value = '';
+            await fetchTasks();
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        async function deleteTask(index) {
+            await fetch(`${API_URL}/${index}`, { method: 'DELETE' });
+            await fetchTasks();
+        }
+
+        // İlk açılışta verileri çek
+        fetchTasks();
+    </script>
 </body>
 </html>
